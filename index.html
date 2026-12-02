@@ -294,8 +294,8 @@
   </footer>
 
   <script>
-    const isFastApiOrigin = window.location.port === '8000';
-    const API_BASE = isFastApiOrigin ? '' : 'http://127.0.0.1:8000';
+    const isLiveServer = window.location.port === '5500';
+    const API_BASE = isLiveServer ? 'http://127.0.0.1:8000' : '';
 
     let currentAuthMode = 'login';
     let currentRole = 'funcionario';
@@ -303,10 +303,10 @@
     function saveAndRedirect(user) {
       if (user.perfil === 'funcionario') {
         sessionStorage.setItem('obrabot_operario', JSON.stringify(user));
-        window.location.href = isFastApiOrigin ? '/operario' : 'operario.html';
+        window.location.href = isLiveServer ? 'operario.html' : '/operario';
       } else if (user.perfil === 'empresa') {
         sessionStorage.setItem('obrabot_empresa', JSON.stringify(user));
-        window.location.href = isFastApiOrigin ? '/empresa' : 'empresa.html';
+        window.location.href = isLiveServer ? 'empresa.html' : '/empresa';
       }
     }
 
