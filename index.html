@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBRA-BOT — Acesso ao Sistema</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#0f1622] text-slate-100 page-bg-login">
+
+  <!-- HEADER -->
+  <header class="w-full bg-[#151e2e] shadow-[0_4px_20px_rgba(0,0,0,0.22)]">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-amber-400 leading-tight">
+          OBRA-BOT
+        </h1>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Portal único de acesso — Canteiro e Engenharia
+        </p>
+      </div>
+
+      <span class="hidden sm:inline-block text-xs text-slate-400">
+        
+      </span>
+    </div>
+  </header>
+<!-- TELA DE LOGIN / CADASTRO -->
+  <main class="flex-1 max-w-lg w-full mx-auto px-4 py-8 sm:py-12 flex items-center justify-center">
+    <section class="w-full bg-[#1a2436] rounded-2xl p-6 sm:p-8 shadow-[0_18px_42px_rgba(0,0,0,0.34)] flex flex-col gap-6">
+
+      <!-- Abas Entrar / Criar conta -->
+      <div class="grid grid-cols-2 gap-1.5 bg-[#111826] p-1.5 rounded-xl">
+        <button
+          type="button"
+          id="tab-login"
+          onclick="switchAuthMode('login')"
+          class="py-2.5 rounded-lg text-sm font-semibold bg-[#233046] text-white transition"
+        >
+          Entrar
+        </button>
+        <button
+          type="button"
+          id="tab-register"
+          onclick="switchAuthMode('register')"
+          class="py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition"
+        >
+          Criar conta
+        </button>
+      </div>
+
+      <!-- Seletor de Perfil -->
+      <div>
+        <span class="text-xs font-medium text-slate-400 block mb-2.5">
+          Selecione seu perfil de acesso
+        </span>
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            id="role-btn-funcionario"
+            onclick="selectRole('funcionario')"
+            class="p-4 rounded-xl bg-amber-500/15 text-left transition flex flex-col gap-1.5"
+          >
+            <span class="self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500 text-slate-950">
+              Operário
+            </span>
+            <span class="text-sm font-semibold text-white leading-snug mt-0.5">
+              Operário / Pedreiro
+            </span>
+            <span class="text-xs text-slate-400 leading-snug">
+              Ir para a tela do canteiro
+            </span>
+          </button>
+
+          <button
+            type="button"
+            id="role-btn-empresa"
+            onclick="selectRole('empresa')"
+            class="p-4 rounded-xl bg-[#111826] hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5"
+          >
+            <span class="self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-600/25 text-blue-300">
+              Empresa
+            </span>
+            <span class="text-sm font-semibold text-slate-200 leading-snug mt-0.5">
+              Empresa / Engenharia
+            </span>
+            <span class="text-xs text-slate-400 leading-snug">
+              Ir para o painel da diretoria
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Alerta de Erro -->
+      <div id="auth-alert" class="hidden p-3.5 rounded-xl text-xs font-medium"></div>
+
+      <!-- FORMULÁRIO DE LOGIN -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="flex flex-col gap-4">
+        <div>
+          <label for="login-email" class="text-xs font-medium text-slate-300 block mb-1.5">
+            E-mail de acesso
+          </label>
+          <input
+            type="email"
+            id="login-email"
+            required
+            placeholder="seuemail@exemplo.com"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <div>
+          <label for="login-senha" class="text-xs font-medium text-slate-300 block mb-1.5">
+            Senha
+          </label>
+          <input
+            type="password"
+            id="login-senha"
+            required
+            placeholder="••••••••"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <button
+          type="submit"
+          id="btn-login-submit"
+          class="w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl transition"
+        >
+          Entrar como Operário
+        </button>
+      </form>
+
+      <!-- FORMULÁRIO DE CADASTRO: OPERÁRIO -->
+      <form id="form-register-funcionario" onsubmit="handleRegisterFuncionario(event)" class="hidden flex-col gap-4">
+        <div>
+          <label for="reg-func-nome" class="text-xs font-medium text-slate-300 block mb-1.5">
+            Nome completo
+          </label>
+          <input
+            type="text"
+            id="reg-func-nome"
+            required
+            placeholder="Ex: João da Silva"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="reg-func-cargo" class="text-xs font-medium text-slate-300 block mb-1.5">
+              Cargo / Função
+            </label>
+            <select
+              id="reg-func-cargo"
+              class="w-full bg-[#111826] text-slate-100 px-4 py-3 rounded-xl text-sm transition"
+            >
+              <option value="Pedreiro">Pedreiro</option>
+              <option value="Mestre de Obras">Mestre de Obras</option>
+              <option value="Encarregado">Encarregado</option>
+              <option value="Eletricista">Eletricista</option>
+              <option value="Encanador">Encanador</option>
+              <option value="Servente / Auxiliar">Servente / Auxiliar</option>
+            </select>
+          </div>
+          <div>
+            <label for="reg-func-codigo" class="text-xs font-medium text-amber-400 block mb-1.5">
+              Código da empresa (6 dígitos)
+            </label>
+            <input
+              type="text"
+              id="reg-func-codigo"
+              required
+              maxlength="6"
+              pattern="[0-9]{6}"
+              placeholder="Ex: 482910"
+              class="w-full bg-[#111826] text-amber-400 placeholder:text-slate-500 font-mono font-semibold tracking-widest px-4 py-3 rounded-xl text-sm text-center transition"
+            >
+          </div>
+        </div>
+        <div>
+          <label for="reg-func-email" class="text-xs font-medium text-slate-300 block mb-1.5">
+            E-mail
+          </label>
+          <input
+            type="email"
+            id="reg-func-email"
+            required
+            placeholder="operario@obra.com"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <div>
+          <label for="reg-func-senha" class="text-xs font-medium text-slate-300 block mb-1.5">
+            Criar senha (mín. 4 caracteres)
+          </label>
+          <input
+            type="password"
+            id="reg-func-senha"
+            required
+            minlength="4"
+            placeholder="••••••••"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <button
+          type="submit"
+          class="w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl transition"
+        >
+          Cadastrar operário e entrar
+        </button>
+      </form>
+
+      <!-- FORMULÁRIO DE CADASTRO: EMPRESA -->
+      <form id="form-register-empresa" onsubmit="handleRegisterEmpresa(event)" class="hidden flex-col gap-4">
+        <div>
+          <label for="reg-emp-nome" class="text-xs font-medium text-slate-300 block mb-1.5">
+            Nome da empresa / Construtora
+          </label>
+          <input
+            type="text"
+            id="reg-emp-nome"
+            required
+            placeholder="Ex: Construtora Horizonte Engenharia"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <div>
+          <label for="reg-emp-cnpj" class="text-xs font-medium text-slate-300 block mb-1.5">
+            CNPJ (opcional)
+          </label>
+          <input
+            type="text"
+            id="reg-emp-cnpj"
+            placeholder="00.000.000/0001-00"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <div>
+          <label for="reg-emp-email" class="text-xs font-medium text-slate-300 block mb-1.5">
+            E-mail corporativo
+          </label>
+          <input
+            type="email"
+            id="reg-emp-email"
+            required
+            placeholder="engenharia@construtora.com"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <div>
+          <label for="reg-emp-senha" class="text-xs font-medium text-slate-300 block mb-1.5">
+            Criar senha (mín. 4 caracteres)
+          </label>
+          <input
+            type="password"
+            id="reg-emp-senha"
+            required
+            minlength="4"
+            placeholder="••••••••"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+          >
+        </div>
+        <p class="text-xs text-blue-200 bg-blue-500/10 p-3.5 rounded-xl leading-relaxed">
+          Ao cadastrar a empresa, um <strong>código exclusivo de 6 dígitos</strong> será gerado para você vincular seus operários.
+        </p>
+        <button
+          type="submit"
+          class="w-full mt-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm py-3.5 rounded-xl transition"
+        >
+          Cadastrar empresa e abrir painel
+        </button>
+      </form>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full py-4 text-center text-xs text-slate-500">
+    <p>© OBRA-BOT • TCC Informática para Internet — Turma Ômega (SENAI)</p>
+  </footer>
+
+  <script>
+    const isFastApiOrigin = window.location.port === '8000';
+    const API_BASE = isFastApiOrigin ? '' : 'http://127.0.0.1:8000';
+
+    let currentAuthMode = 'login';
+    let currentRole = 'funcionario';
+
+    function saveAndRedirect(user) {
+      if (user.perfil === 'funcionario') {
+        sessionStorage.setItem('obrabot_operario', JSON.stringify(user));
+        window.location.href = isFastApiOrigin ? '/operario' : 'operario.html';
+      } else if (user.perfil === 'empresa') {
+        sessionStorage.setItem('obrabot_empresa', JSON.stringify(user));
+        window.location.href = isFastApiOrigin ? '/empresa' : 'empresa.html';
+      }
+    }
+
+    function showAlert(message) {
+      const box = document.getElementById('auth-alert');
+      box.textContent = message;
+      box.className = 'p-3.5 rounded-xl text-xs font-medium bg-red-500/15 text-red-200';
+    }
+
+    function hideAlert() {
+      const box = document.getElementById('auth-alert');
+      box.className = 'hidden p-3.5 rounded-xl text-xs font-medium';
+    }
+
+    function switchAuthMode(mode) {
+      currentAuthMode = mode;
+      hideAlert();
+
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+
+      if (mode === 'login') {
+        tabLogin.className = 'py-2.5 rounded-lg text-sm font-semibold bg-[#233046] text-white transition';
+        tabRegister.className = 'py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition';
+      } else {
+        tabRegister.className = 'py-2.5 rounded-lg text-sm font-semibold bg-[#233046] text-white transition';
+        tabLogin.className = 'py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition';
+      }
+
+      updateForms();
+    }
+
+    function selectRole(role) {
+      currentRole = role;
+      hideAlert();
+
+      const btnFunc = document.getElementById('role-btn-funcionario');
+      const btnEmp = document.getElementById('role-btn-empresa');
+      const btnLoginSubmit = document.getElementById('btn-login-submit');
+
+      if (role === 'funcionario') {
+        btnFunc.className = 'p-4 rounded-xl bg-amber-500/15 text-left transition flex flex-col gap-1.5';
+        btnFunc.querySelector('span:first-child').className = 'self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500 text-slate-950';
+        btnFunc.querySelector('span:nth-child(2)').className = 'text-sm font-semibold text-white leading-snug mt-0.5';
+
+        btnEmp.className = 'p-4 rounded-xl bg-[#111826] hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5';
+        btnEmp.querySelector('span:first-child').className = 'self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-600/25 text-blue-300';
+        btnEmp.querySelector('span:nth-child(2)').className = 'text-sm font-semibold text-slate-200 leading-snug mt-0.5';
+
+        btnLoginSubmit.className = 'w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl transition';
+        btnLoginSubmit.textContent = 'Entrar como Operário';
+      } else {
+        btnEmp.className = 'p-4 rounded-xl bg-blue-600/15 text-left transition flex flex-col gap-1.5';
+        btnEmp.querySelector('span:first-child').className = 'self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-600 text-white';
+        btnEmp.querySelector('span:nth-child(2)').className = 'text-sm font-semibold text-white leading-snug mt-0.5';
+
+        btnFunc.className = 'p-4 rounded-xl bg-[#111826] hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5';
+        btnFunc.querySelector('span:first-child').className = 'self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300';
+        btnFunc.querySelector('span:nth-child(2)').className = 'text-sm font-semibold text-slate-200 leading-snug mt-0.5';
+
+        btnLoginSubmit.className = 'w-full mt-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm py-3.5 rounded-xl transition';
+        btnLoginSubmit.textContent = 'Entrar como Empresa';
+      }
+
+      updateForms();
+    }
+
+    function updateForms() {
+      const formLogin = document.getElementById('form-login');
+      const formRegFunc = document.getElementById('form-register-funcionario');
+      const formRegEmp = document.getElementById('form-register-empresa');
+
+      formLogin.classList.add('hidden');
+      formLogin.classList.remove('flex');
+      formRegFunc.classList.add('hidden');
+      formRegFunc.classList.remove('flex');
+      formRegEmp.classList.add('hidden');
+      formRegEmp.classList.remove('flex');
+
+      if (currentAuthMode === 'login') {
+        formLogin.classList.remove('hidden');
+        formLogin.classList.add('flex');
+      } else if (currentRole === 'funcionario') {
+        formRegFunc.classList.remove('hidden');
+        formRegFunc.classList.add('flex');
+      } else {
+        formRegEmp.classList.remove('hidden');
+        formRegEmp.classList.add('flex');
+      }
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      hideAlert();
+
+      const email = document.getElementById('login-email').value.trim();
+      const senha = document.getElementById('login-senha').value;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ perfil: currentRole, email, senha })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showAlert(data.detail || 'Falha ao autenticar.');
+          return;
+        }
+
+        saveAndRedirect(data.usuario);
+      } catch (err) {
+        showAlert('Não foi possível conectar ao servidor FastAPI. Verifique se o uvicorn está rodando.');
+      }
+    }
+
+    async function handleRegisterFuncionario(event) {
+      event.preventDefault();
+      hideAlert();
+
+      const payload = {
+        nome: document.getElementById('reg-func-nome').value.trim(),
+        cargo: document.getElementById('reg-func-cargo').value,
+        codigo_empresa: document.getElementById('reg-func-codigo').value.trim(),
+        email: document.getElementById('reg-func-email').value.trim(),
+        senha: document.getElementById('reg-func-senha').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/cadastro/funcionario`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showAlert(data.detail || 'Erro ao cadastrar operário.');
+          return;
+        }
+
+        saveAndRedirect(data.usuario);
+      } catch (err) {
+        showAlert('Erro de conexão com o backend FastAPI.');
+      }
+    }
+
+    async function handleRegisterEmpresa(event) {
+      event.preventDefault();
+      hideAlert();
+
+      const payload = {
+        nome_empresa: document.getElementById('reg-emp-nome').value.trim(),
+        cnpj: document.getElementById('reg-emp-cnpj').value.trim(),
+        email: document.getElementById('reg-emp-email').value.trim(),
+        senha: document.getElementById('reg-emp-senha').value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/cadastro/empresa`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showAlert(data.detail || 'Erro ao cadastrar empresa.');
+          return;
+        }
+
+        saveAndRedirect(data.usuario);
+      } catch (err) {
+        showAlert('Erro de conexão com o backend FastAPI.');
+      }
+    }
+  </script>
+</body>
+</html>

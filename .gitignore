@@ -1,0 +1,29 @@
+# Ambiente virtual Python
+.venv/
+venv/
+env/
+ENV/
+
+# Variáveis de ambiente e chaves de API (NUNCA subir para o GitHub)
+.env
+.env.local
+.env.*.local
+!.env-example
+
+# Banco de dados SQLite local
+*.db
+*.sqlite
+*.sqlite3
+obrabot.db
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Arquivos de editor e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

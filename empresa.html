@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OBRA-BOT — Painel da Engenharia / Empresa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#0f1622] text-slate-100 page-bg-empresa">
+
+  <!-- HEADER DA ENGENHARIA / EMPRESA -->
+  <header class="w-full bg-[#151e2e] shadow-[0_4px_20px_rgba(0,0,0,0.22)]">
+    <div class="max-w-7xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-amber-400 leading-tight">
+          OBRA-BOT • Engenharia
+        </h1>
+        <p class="text-xs text-slate-400 mt-0.5">
+          Central de relatórios técnicos e diretoria
+        </p>
+      </div>
+
+      <div class="flex items-center gap-4 bg-[#111826] px-4 py-2 rounded-xl">
+        <div class="text-right">
+          <p id="header-user-name" class="text-xs sm:text-sm font-semibold text-white leading-tight"></p>
+          <p id="header-user-meta" class="text-[11px] text-slate-400 mt-0.5"></p>
+        </div>
+        <button
+          type="button"
+          onclick="logout()"
+          class="bg-red-600/90 hover:bg-red-600 text-white text-xs font-medium px-3.5 py-2 rounded-lg transition"
+        >
+          Sair
+        </button>
+      </div>
+    </div>
+  </header>
+<!-- CONTEÚDO PRINCIPAL DA EMPRESA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 flex flex-col gap-6">
+
+    <!-- Faixa Superior: Código da Empresa + KPIs -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+      <!-- Card Código de Vínculo de 6 Dígitos -->
+      <div class="lg:col-span-5 bg-[#1a2436] rounded-2xl p-5 sm:p-6 shadow-[0_14px_36px_rgba(0,0,0,0.28)] flex items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-medium text-slate-400 block">
+            Código de vínculo da equipe
+          </span>
+          <p id="company-code-display" class="font-mono text-3xl sm:text-4xl font-bold text-amber-400 tracking-[0.2em] mt-1.5 tabular-nums">
+            ------
+          </p>
+          <p class="text-xs text-slate-400 mt-1.5">
+            Informe estes 6 dígitos aos operários no cadastro.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btn-copy-code"
+          onclick="copyCompanyCode()"
+          class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition shrink-0"
+        >
+          Copiar
+        </button>
+      </div>
+
+      <!-- Cards de Resumo -->
+      <div class="lg:col-span-7 grid grid-cols-3 gap-4">
+        <div class="bg-[#1a2436] rounded-2xl p-5 sm:p-6 shadow-[0_14px_36px_rgba(0,0,0,0.28)] flex flex-col justify-center">
+          <span class="text-xs font-medium text-slate-400">Total recebidos</span>
+          <span id="kpi-total" class="text-3xl font-bold text-white mt-2 tabular-nums">0</span>
+        </div>
+        <div class="bg-[#1a2436] rounded-2xl p-5 sm:p-6 shadow-[0_14px_36px_rgba(0,0,0,0.28)] flex flex-col justify-center">
+          <span class="text-xs font-medium text-slate-400">Pendentes</span>
+          <span id="kpi-pendentes" class="text-3xl font-bold text-amber-400 mt-2 tabular-nums">0</span>
+        </div>
+        <div class="bg-[#1a2436] rounded-2xl p-5 sm:p-6 shadow-[0_14px_36px_rgba(0,0,0,0.28)] flex flex-col justify-center">
+          <span class="text-xs font-medium text-slate-400">Resolvidos</span>
+          <span id="kpi-resolvidos" class="text-3xl font-bold text-emerald-400 mt-2 tabular-nums">0</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Painel Principal de Relatórios Técnicos -->
+    <section class="bg-[#1a2436] rounded-2xl p-5 sm:p-6 shadow-[0_14px_36px_rgba(0,0,0,0.28)] flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-base sm:text-lg font-semibold text-white">
+          Relatórios técnicos padronizados
+        </h2>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" onclick="setStatusFilter('TODOS')" id="filter-todos" class="px-3.5 py-2 rounded-lg font-semibold bg-blue-600 text-white transition">Todos</button>
+          <button type="button" onclick="setStatusFilter('Pendente')" id="filter-pendente" class="px-3.5 py-2 rounded-lg font-medium bg-[#233046] text-slate-300 hover:bg-[#2c3b55] transition">Pendentes</button>
+          <button type="button" onclick="setStatusFilter('Em Análise')" id="filter-em-analise" class="px-3.5 py-2 rounded-lg font-medium bg-[#233046] text-slate-300 hover:bg-[#2c3b55] transition">Em análise</button>
+          <button type="button" onclick="setStatusFilter('Resolvido')" id="filter-resolvido" class="px-3.5 py-2 rounded-lg font-medium bg-[#233046] text-slate-300 hover:bg-[#2c3b55] transition">Resolvidos</button>
+          <button type="button" onclick="loadCompanyReports()" class="sm:ml-2 px-3.5 py-2 rounded-lg font-medium bg-[#111826] text-slate-200 hover:bg-[#233046] transition">
+            Atualizar
+          </button>
+        </div>
+      </div>
+
+      <div id="company-reports-container" class="flex flex-col gap-4">
+        <p class="text-sm text-slate-400 text-center py-8">Carregando relatórios da empresa...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full py-4 text-center text-xs text-slate-500">
+    <p>© OBRA-BOT • Painel da Engenharia — TCC Informática para Internet (SENAI)</p>
+  </footer>
+
+  <div id="toast-container"></div>
+
+  <script>
+    const isFastApiOrigin = window.location.port === '8000';
+    const API_BASE = isFastApiOrigin ? '' : 'http://127.0.0.1:8000';
+
+    const FILTER_ID_MAP = {
+      'TODOS': 'filter-todos',
+      'Pendente': 'filter-pendente',
+      'Em Análise': 'filter-em-analise',
+      'Resolvido': 'filter-resolvido'
+    };
+
+    let currentUser = null;
+    let allCompanyReports = [];
+    let currentStatusFilter = 'TODOS';
+    let pollingInterval = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = sessionStorage.getItem('obrabot_empresa');
+      if (!saved) {
+        window.location.href = isFastApiOrigin ? '/' : 'index.html';
+        return;
+      }
+
+      try {
+        currentUser = JSON.parse(saved);
+        if (currentUser.perfil !== 'empresa') {
+          window.location.href = isFastApiOrigin ? '/' : 'index.html';
+          return;
+        }
+      } catch (e) {
+        sessionStorage.removeItem('obrabot_empresa');
+        window.location.href = isFastApiOrigin ? '/' : 'index.html';
+        return;
+      }
+
+      document.getElementById('header-user-name').textContent = currentUser.nome;
+      document.getElementById('header-user-meta').textContent = `Engenharia • Cód: ${currentUser.codigo_empresa}`;
+      document.getElementById('company-code-display').textContent = currentUser.codigo_empresa;
+
+      loadCompanyReports();
+      pollingInterval = setInterval(loadCompanyReports, 8000);
+    });
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = isError
+        ? 'app-toast bg-red-950 text-red-200'
+        : 'app-toast bg-[#233046] text-slate-100';
+      el.textContent = message;
+      container.innerHTML = '';
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3000);
+    }
+
+    function logout() {
+      if (pollingInterval) clearInterval(pollingInterval);
+      sessionStorage.removeItem('obrabot_empresa');
+      window.location.href = isFastApiOrigin ? '/' : 'index.html';
+    }
+
+    async function copyCompanyCode() {
+      if (!currentUser) return;
+      const btn = document.getElementById('btn-copy-code');
+      try {
+        await navigator.clipboard.writeText(currentUser.codigo_empresa);
+        btn.textContent = 'Copiado';
+        setTimeout(() => {
+          btn.textContent = 'Copiar';
+        }, 2000);
+      } catch (err) {
+        showToast(`Código da equipe: ${currentUser.codigo_empresa}`);
+      }
+    }
+
+    function setStatusFilter(status) {
+      currentStatusFilter = status;
+      Object.entries(FILTER_ID_MAP).forEach(([key, elId]) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (key === status) {
+          el.className = 'px-3.5 py-2 rounded-lg font-semibold bg-blue-600 text-white transition';
+        } else {
+          el.className = 'px-3.5 py-2 rounded-lg font-medium bg-[#233046] text-slate-300 hover:bg-[#2c3b55] transition';
+        }
+      });
+      renderCompanyReports();
+    }
+
+    async function loadCompanyReports() {
+      if (!currentUser) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/relatorios/${currentUser.empresa_id}`);
+        const data = await res.json();
+        allCompanyReports = data.relatorios || [];
+
+        document.getElementById('kpi-total').textContent = allCompanyReports.length;
+        document.getElementById('kpi-pendentes').textContent = allCompanyReports.filter(r => r.status === 'Pendente').length;
+        document.getElementById('kpi-resolvidos').textContent = allCompanyReports.filter(r => r.status === 'Resolvido').length;
+
+        renderCompanyReports();
+      } catch (err) {
+        document.getElementById('company-reports-container').innerHTML =
+          '<p class="text-sm text-red-300 bg-red-500/15 rounded-xl text-center py-6">Erro ao buscar relatórios no servidor FastAPI.</p>';
+      }
+    }
+
+    function renderCompanyReports() {
+      const container = document.getElementById('company-reports-container');
+      const filtrados = currentStatusFilter === 'TODOS'
+        ? allCompanyReports
+        : allCompanyReports.filter(r => r.status === currentStatusFilter);
+
+      if (filtrados.length === 0) {
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-12 px-6 text-center bg-[#111826] rounded-xl gap-2">
+            <p class="text-sm font-semibold text-slate-300">Nenhum relatório encontrado neste filtro</p>
+            <p class="text-xs text-slate-400 max-w-md leading-relaxed">
+              Compartilhe o código <strong class="text-slate-200">${escapeHtml(currentUser.codigo_empresa)}</strong> com os operários para que eles enviem relatos de campo.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtrados.map(rep => {
+        const selectStyle =
+          rep.status === 'Resolvido'
+            ? 'bg-emerald-500/15 text-emerald-300'
+            : rep.status === 'Em Análise'
+            ? 'bg-blue-500/15 text-blue-300'
+            : 'bg-amber-500/15 text-amber-300';
+
+        return `
+          <article class="bg-[#141c2b] rounded-xl p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-semibold text-white text-sm sm:text-base">
+                    ${escapeHtml(rep.relator_nome)}
+                  </h3>
+                  <span class="text-xs font-medium text-amber-300 px-2.5 py-0.5 rounded-md bg-amber-500/15">
+                    ${escapeHtml(rep.relator_cargo)}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">
+                  ${escapeHtml(rep.obra_local)} • ${escapeHtml(rep.criado_em)}
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <label class="text-xs text-slate-400 font-medium">Status</label>
+                <select
+                  onchange="updateReportStatus(${rep.id}, this.value)"
+                  class="${selectStyle} text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer transition"
+                >
+                  <option class="bg-[#111826] text-slate-100" value="Pendente" ${rep.status === 'Pendente' ? 'selected' : ''}>Pendente</option>
+                  <option class="bg-[#111826] text-slate-100" value="Em Análise" ${rep.status === 'Em Análise' ? 'selected' : ''}>Em Análise</option>
+                  <option class="bg-[#111826] text-slate-100" value="Resolvido" ${rep.status === 'Resolvido' ? 'selected' : ''}>Resolvido</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+              <div class="lg:col-span-4 bg-[#0f1622] p-4 rounded-xl">
+                <span class="text-xs font-medium text-amber-300 block mb-1.5">
+                  Relato original (campo)
+                </span>
+                <p class="text-xs text-slate-300 leading-relaxed">"${escapeHtml(rep.mensagem_bruta)}"</p>
+              </div>
+
+              <div class="lg:col-span-8 bg-[#0f1622] p-4 rounded-xl">
+                <span class="text-xs font-medium text-blue-300 block mb-1.5">
+                  Relatório técnico padronizado
+                </span>
+                <div class="text-sm text-slate-100 whitespace-pre-line leading-relaxed">${escapeHtml(rep.mensagem_formal)}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function updateReportStatus(relatorioId, novoStatus) {
+      try {
+        const res = await fetch(`${API_BASE}/api/relatorios/${relatorioId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: novoStatus })
+        });
+        if (res.ok) {
+          loadCompanyReports();
+        } else {
+          showToast('Não foi possível atualizar o status.', true);
+        }
+      } catch (err) {
+        showToast('Erro ao atualizar status.', true);
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
