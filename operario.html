@@ -207,26 +207,26 @@
   <div id="toast-container"></div>
 
   <script>
-    const isFastApiOrigin = window.location.port === '8000';
-    const API_BASE = isFastApiOrigin ? '' : 'http://127.0.0.1:8000';
+    const isLiveServer = window.location.port === '5500';
+    const API_BASE = isLiveServer ? 'http://127.0.0.1:8000' : '';
     let currentUser = null;
 
     document.addEventListener('DOMContentLoaded', () => {
       const saved = sessionStorage.getItem('obrabot_operario');
       if (!saved) {
-        window.location.href = isFastApiOrigin ? '/' : 'index.html';
+        window.location.href = isLiveServer ? 'index.html' : '/';
         return;
       }
 
       try {
         currentUser = JSON.parse(saved);
         if (currentUser.perfil !== 'funcionario') {
-          window.location.href = isFastApiOrigin ? '/' : 'index.html';
+          window.location.href = isLiveServer ? 'index.html' : '/';
           return;
         }
       } catch (e) {
         sessionStorage.removeItem('obrabot_operario');
-        window.location.href = isFastApiOrigin ? '/' : 'index.html';
+        window.location.href = isLiveServer ? 'index.html' : '/';
         return;
       }
 
@@ -251,7 +251,7 @@
 
     function logout() {
       sessionStorage.removeItem('obrabot_operario');
-      window.location.href = isFastApiOrigin ? '/' : 'index.html';
+      window.location.href = isLiveServer ? 'index.html' : '/';
     }
 
     function fillPreset(text) {
