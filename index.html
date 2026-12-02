@@ -22,10 +22,10 @@
     }
   </script>
 </head>
-<body class="min-h-screen flex flex-col justify-between bg-[#0b111c] text-slate-100 page-bg-login">
+<body class="min-h-screen flex flex-col justify-between bg-[#0f1622] text-slate-100 page-bg-login">
 
   <!-- HEADER -->
-  <header class="w-full bg-[#131b2b]/95 backdrop-blur-md border-b border-slate-700/70 shadow-[0_4px_24px_rgba(0,0,0,0.35)]">
+  <header class="w-full bg-[#151e2e] shadow-[0_4px_20px_rgba(0,0,0,0.22)]">
     <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
       <div>
         <h1 class="text-lg sm:text-xl font-bold tracking-tight text-amber-400 leading-tight">
@@ -36,23 +36,22 @@
         </p>
       </div>
 
-      <span class="hidden sm:inline-block text-xs font-medium text-slate-300 bg-[#1a2436] border border-slate-700/70 px-3 py-1.5 rounded-lg">
-        Comunicação Técnica de Obras
+      <span class="hidden sm:inline-block text-xs text-slate-400">
+        
       </span>
     </div>
   </header>
-
-  <!-- TELA DE LOGIN / CADASTRO -->
+<!-- TELA DE LOGIN / CADASTRO -->
   <main class="flex-1 max-w-lg w-full mx-auto px-4 py-8 sm:py-12 flex items-center justify-center">
-    <section class="w-full bg-[#1a2436]/95 backdrop-blur-md border border-slate-700/75 rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col gap-6">
+    <section class="w-full bg-[#1a2436] rounded-2xl p-6 sm:p-8 shadow-[0_18px_42px_rgba(0,0,0,0.34)] flex flex-col gap-6">
 
       <!-- Abas Entrar / Criar conta -->
-      <div class="grid grid-cols-2 gap-1.5 bg-[#0f1623] border border-slate-700/70 p-1.5 rounded-xl">
+      <div class="grid grid-cols-2 gap-1.5 bg-[#111826] p-1.5 rounded-xl">
         <button
           type="button"
           id="tab-login"
           onclick="switchAuthMode('login')"
-          class="py-2.5 rounded-lg text-sm font-semibold bg-[#233046] border border-slate-600/70 text-white shadow-sm transition"
+          class="py-2.5 rounded-lg text-sm font-semibold bg-[#233046] text-white transition"
         >
           Entrar
         </button>
@@ -60,15 +59,15 @@
           type="button"
           id="tab-register"
           onclick="switchAuthMode('register')"
-          class="py-2.5 rounded-lg text-sm font-medium border border-transparent text-slate-400 hover:text-slate-200 transition"
+          class="py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition"
         >
           Criar conta
         </button>
       </div>
 
       <!-- Seletor de Perfil -->
-      <div class="pb-5 border-b border-slate-700/60">
-        <span class="text-xs font-medium text-slate-300 block mb-2.5">
+      <div>
+        <span class="text-xs font-medium text-slate-400 block mb-2.5">
           Selecione seu perfil de acesso
         </span>
         <div class="grid grid-cols-2 gap-3">
@@ -76,7 +75,7 @@
             type="button"
             id="role-btn-funcionario"
             onclick="selectRole('funcionario')"
-            class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/50 text-left transition flex flex-col gap-1.5"
+            class="p-4 rounded-xl bg-amber-500/15 text-left transition flex flex-col gap-1.5"
           >
             <span class="self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500 text-slate-950">
               Operário
@@ -93,7 +92,7 @@
             type="button"
             id="role-btn-empresa"
             onclick="selectRole('empresa')"
-            class="p-4 rounded-xl bg-[#111826] border border-slate-700/70 hover:border-slate-600 hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5"
+            class="p-4 rounded-xl bg-[#111826] hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5"
           >
             <span class="self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-600/25 text-blue-300">
               Empresa
@@ -122,7 +121,7 @@
             id="login-email"
             required
             placeholder="seuemail@exemplo.com"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
         <div>
@@ -134,13 +133,13 @@
             id="login-senha"
             required
             placeholder="••••••••"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
         <button
           type="submit"
           id="btn-login-submit"
-          class="w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl shadow-md transition"
+          class="w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl transition"
         >
           Entrar como Operário
         </button>
@@ -157,7 +156,7 @@
             id="reg-func-nome"
             required
             placeholder="Ex: João da Silva"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -167,7 +166,7 @@
             </label>
             <select
               id="reg-func-cargo"
-              class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 px-4 py-3 rounded-xl text-sm transition"
+              class="w-full bg-[#111826] text-slate-100 px-4 py-3 rounded-xl text-sm transition"
             >
               <option value="Pedreiro">Pedreiro</option>
               <option value="Mestre de Obras">Mestre de Obras</option>
@@ -188,7 +187,7 @@
               maxlength="6"
               pattern="[0-9]{6}"
               placeholder="Ex: 482910"
-              class="w-full bg-[#0f1623] border border-amber-500/40 text-amber-400 placeholder:text-slate-500 font-mono font-semibold tracking-widest px-4 py-3 rounded-xl text-sm text-center transition"
+              class="w-full bg-[#111826] text-amber-400 placeholder:text-slate-500 font-mono font-semibold tracking-widest px-4 py-3 rounded-xl text-sm text-center transition"
             >
           </div>
         </div>
@@ -201,7 +200,7 @@
             id="reg-func-email"
             required
             placeholder="operario@obra.com"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
         <div>
@@ -214,12 +213,12 @@
             required
             minlength="4"
             placeholder="••••••••"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
         <button
           type="submit"
-          class="w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl shadow-md transition"
+          class="w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl transition"
         >
           Cadastrar operário e entrar
         </button>
@@ -236,7 +235,7 @@
             id="reg-emp-nome"
             required
             placeholder="Ex: Construtora Horizonte Engenharia"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
         <div>
@@ -247,7 +246,7 @@
             type="text"
             id="reg-emp-cnpj"
             placeholder="00.000.000/0001-00"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
         <div>
@@ -259,7 +258,7 @@
             id="reg-emp-email"
             required
             placeholder="engenharia@construtora.com"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
         <div>
@@ -272,15 +271,15 @@
             required
             minlength="4"
             placeholder="••••••••"
-            class="w-full bg-[#0f1623] border border-slate-700/80 text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+            class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
           >
         </div>
-        <p class="text-xs text-blue-200 bg-blue-500/15 border border-blue-500/30 p-3.5 rounded-xl leading-relaxed">
+        <p class="text-xs text-blue-200 bg-blue-500/10 p-3.5 rounded-xl leading-relaxed">
           Ao cadastrar a empresa, um <strong>código exclusivo de 6 dígitos</strong> será gerado para você vincular seus operários.
         </p>
         <button
           type="submit"
-          class="w-full mt-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm py-3.5 rounded-xl shadow-md transition"
+          class="w-full mt-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm py-3.5 rounded-xl transition"
         >
           Cadastrar empresa e abrir painel
         </button>
@@ -290,7 +289,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="w-full py-4 text-center text-xs text-slate-400 border-t border-slate-800/80 bg-[#0d131f]/80">
+  <footer class="w-full py-4 text-center text-xs text-slate-500">
     <p>© OBRA-BOT • TCC Informática para Internet — Turma Ômega (SENAI)</p>
   </footer>
 
@@ -314,7 +313,7 @@
     function showAlert(message) {
       const box = document.getElementById('auth-alert');
       box.textContent = message;
-      box.className = 'p-3.5 rounded-xl text-xs font-medium bg-red-500/15 border border-red-500/40 text-red-200';
+      box.className = 'p-3.5 rounded-xl text-xs font-medium bg-red-500/15 text-red-200';
     }
 
     function hideAlert() {
@@ -330,11 +329,11 @@
       const tabRegister = document.getElementById('tab-register');
 
       if (mode === 'login') {
-        tabLogin.className = 'py-2.5 rounded-lg text-sm font-semibold bg-[#233046] border border-slate-600/70 text-white shadow-sm transition';
-        tabRegister.className = 'py-2.5 rounded-lg text-sm font-medium border border-transparent text-slate-400 hover:text-slate-200 transition';
+        tabLogin.className = 'py-2.5 rounded-lg text-sm font-semibold bg-[#233046] text-white transition';
+        tabRegister.className = 'py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition';
       } else {
-        tabRegister.className = 'py-2.5 rounded-lg text-sm font-semibold bg-[#233046] border border-slate-600/70 text-white shadow-sm transition';
-        tabLogin.className = 'py-2.5 rounded-lg text-sm font-medium border border-transparent text-slate-400 hover:text-slate-200 transition';
+        tabRegister.className = 'py-2.5 rounded-lg text-sm font-semibold bg-[#233046] text-white transition';
+        tabLogin.className = 'py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition';
       }
 
       updateForms();
@@ -349,26 +348,26 @@
       const btnLoginSubmit = document.getElementById('btn-login-submit');
 
       if (role === 'funcionario') {
-        btnFunc.className = 'p-4 rounded-xl bg-amber-500/15 border border-amber-500/50 text-left transition flex flex-col gap-1.5';
+        btnFunc.className = 'p-4 rounded-xl bg-amber-500/15 text-left transition flex flex-col gap-1.5';
         btnFunc.querySelector('span:first-child').className = 'self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500 text-slate-950';
         btnFunc.querySelector('span:nth-child(2)').className = 'text-sm font-semibold text-white leading-snug mt-0.5';
 
-        btnEmp.className = 'p-4 rounded-xl bg-[#111826] border border-slate-700/70 hover:border-slate-600 hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5';
+        btnEmp.className = 'p-4 rounded-xl bg-[#111826] hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5';
         btnEmp.querySelector('span:first-child').className = 'self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-600/25 text-blue-300';
         btnEmp.querySelector('span:nth-child(2)').className = 'text-sm font-semibold text-slate-200 leading-snug mt-0.5';
 
-        btnLoginSubmit.className = 'w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl shadow-md transition';
+        btnLoginSubmit.className = 'w-full mt-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm py-3.5 rounded-xl transition';
         btnLoginSubmit.textContent = 'Entrar como Operário';
       } else {
-        btnEmp.className = 'p-4 rounded-xl bg-blue-600/15 border border-blue-500/50 text-left transition flex flex-col gap-1.5';
+        btnEmp.className = 'p-4 rounded-xl bg-blue-600/15 text-left transition flex flex-col gap-1.5';
         btnEmp.querySelector('span:first-child').className = 'self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-600 text-white';
         btnEmp.querySelector('span:nth-child(2)').className = 'text-sm font-semibold text-white leading-snug mt-0.5';
 
-        btnFunc.className = 'p-4 rounded-xl bg-[#111826] border border-slate-700/70 hover:border-slate-600 hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5';
+        btnFunc.className = 'p-4 rounded-xl bg-[#111826] hover:bg-[#151e2e] text-left transition flex flex-col gap-1.5';
         btnFunc.querySelector('span:first-child').className = 'self-start text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300';
         btnFunc.querySelector('span:nth-child(2)').className = 'text-sm font-semibold text-slate-200 leading-snug mt-0.5';
 
-        btnLoginSubmit.className = 'w-full mt-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm py-3.5 rounded-xl shadow-md transition';
+        btnLoginSubmit.className = 'w-full mt-1 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm py-3.5 rounded-xl transition';
         btnLoginSubmit.textContent = 'Entrar como Empresa';
       }
 
