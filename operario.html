@@ -22,29 +22,29 @@
     }
   </script>
 </head>
-<body class="min-h-screen flex flex-col justify-between bg-[#0f1622] text-slate-100 page-bg-operario">
+<body class="min-h-screen flex flex-col justify-between bg-[#181a15] text-[#f0f2ec] page-bg-operario">
 
   <!-- HEADER DO OPERÁRIO -->
-  <header class="w-full bg-[#151e2e] shadow-[0_4px_20px_rgba(0,0,0,0.22)]">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+  <header class="w-full bg-[#292c25] border-b border-[#3d4137]">
+    <div class="max-w-6xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-amber-400 leading-tight">
+        <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#acb832] leading-tight">
           OBRA-BOT • Campo
         </h1>
-        <p class="text-xs text-slate-400 mt-0.5">
+        <p class="text-xs text-[#a3a79c] mt-0.5">
           Terminal de envio do operário
         </p>
       </div>
 
-      <div class="flex items-center gap-4 bg-[#111826] px-4 py-2 rounded-xl">
+      <div class="flex items-center gap-4 bg-[#23261f] border border-[#3d4137] px-3.5 py-2">
         <div class="text-right">
           <p id="header-user-name" class="text-xs sm:text-sm font-semibold text-white leading-tight"></p>
-          <p id="header-user-meta" class="text-[11px] text-slate-400 mt-0.5"></p>
+          <p id="header-user-meta" class="text-[11px] text-[#a3a79c] mt-0.5"></p>
         </div>
         <button
           type="button"
           onclick="logout()"
-          class="bg-[#233046] hover:bg-[#2d3d58] text-slate-200 text-xs font-medium px-3.5 py-2 rounded-lg transition"
+          class="bg-[#33362f] hover:bg-[#3e4239] border border-[#4a4e43] text-[#e2e4dd] text-xs font-medium px-3 py-1.5 transition"
         >
           Sair
         </button>
@@ -58,38 +58,38 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
 
       <!-- Card de Emissão -->
-      <section class="bg-[#1a2436] rounded-2xl p-6 shadow-[0_14px_36px_rgba(0,0,0,0.28)] flex flex-col gap-5">
+      <section class="bg-[#292c25] border border-[#3d4137] p-6 shadow-[0_14px_34px_rgba(0,0,0,0.4)] flex flex-col gap-5">
         <div class="flex items-center justify-between gap-3">
           <h2 class="text-base sm:text-lg font-semibold text-white">
             Novo comunicado de campo
           </h2>
-          <span class="text-xs font-medium bg-[#233046] text-amber-300 px-2.5 py-1 rounded-md">
+          <span class="text-[11px] font-semibold bg-[#33362f] border border-[#5a604b] text-[#acb832] px-2.5 py-1">
             Entrada informal
           </span>
         </div>
 
         <!-- Exemplos Rápidos -->
         <div>
-          <span class="text-xs font-medium text-slate-400 block mb-2">Exemplos rápidos</span>
+          <span class="text-xs font-medium text-[#c4c7be] block mb-2">Exemplos rápidos</span>
           <div class="flex flex-wrap gap-2">
             <button
               type="button"
               onclick="fillPreset('faltam 10 sacos de cimento aqui na obra do centro para finalizar a concretagem da laje hoje. Precisamos desse material até as 14h para não comprometer a etapa e nem deixar a equipe parada.')"
-              class="bg-[#233046] hover:bg-[#2c3b55] text-slate-200 text-xs font-medium py-2 px-3 rounded-lg transition"
+              class="bg-[#33362f] hover:bg-[#3e4239] border border-[#4a4e43] text-[#e2e4dd] text-xs font-medium py-2 px-3 transition"
             >
               Falta de cimento
             </button>
             <button
               type="button"
               onclick="fillPreset('O caminhão com a carga de areia média ainda não chegou no canteiro. A equipe de alvenaria e reboco já está com os serviços paralisados aguardando o material. Favor verificar a previsão com o fornecedor')"
-              class="bg-[#233046] hover:bg-[#2c3b55] text-slate-200 text-xs font-medium py-2 px-3 rounded-lg transition"
+              class="bg-[#33362f] hover:bg-[#3e4239] border border-[#4a4e43] text-[#e2e4dd] text-xs font-medium py-2 px-3 transition"
             >
               Atraso na entrega
             </button>
             <button
               type="button"
               onclick="fillPreset('precisamos de 10 discos de corte diamantados para serra mármore (Makita) e 2 extensões elétricas reforçadas de 20m. Os atuais acabaram e o corte de revestimentos está parado.')"
-              class="bg-[#233046] hover:bg-[#2c3b55] text-slate-200 text-xs font-medium py-2 px-3 rounded-lg transition"
+              class="bg-[#33362f] hover:bg-[#3e4239] border border-[#4a4e43] text-[#e2e4dd] text-xs font-medium py-2 px-3 transition"
             >
               Pedir equipamento
             </button>
@@ -98,7 +98,7 @@
 
         <form onsubmit="handleSendMessage(event)" class="flex-1 flex flex-col gap-4">
           <div>
-            <label for="obra-local" class="text-xs font-medium text-slate-300 block mb-1.5">
+            <label for="obra-local" class="text-xs font-medium text-[#d4d7ce] block mb-1.5">
               Local / Frente de serviço
             </label>
             <input
@@ -107,12 +107,12 @@
               required
               value="Obra Centro - Canteiro Principal"
               placeholder="Ex: Residencial Parque - Bloco B"
-              class="w-full bg-[#111826] text-slate-100 placeholder:text-slate-500 px-4 py-3 rounded-xl text-sm transition"
+              class="w-full bg-[#23261f] border border-[#464a3f] text-[#f0f2ec] placeholder:text-[#888c81] px-3.5 py-2.5 text-sm transition"
             >
           </div>
 
           <div class="flex-1 flex flex-col">
-            <label for="informal-text" class="text-xs font-medium text-slate-300 block mb-1.5">
+            <label for="informal-text" class="text-xs font-medium text-[#d4d7ce] block mb-1.5">
               Descreva o que aconteceu (do seu jeito)
             </label>
             <textarea
@@ -120,14 +120,14 @@
               rows="5"
               required
               placeholder="Ex: Falei com o encarregado e o cimento acabou, tamo parado aqui..."
-              class="w-full flex-1 min-h-[140px] bg-[#111826] text-slate-100 placeholder:text-slate-500 p-4 rounded-xl text-sm leading-relaxed resize-none transition"
+              class="w-full flex-1 min-h-[140px] bg-[#23261f] border border-[#464a3f] text-[#f0f2ec] placeholder:text-[#888c81] p-3.5 text-sm leading-relaxed resize-none transition"
             ></textarea>
           </div>
 
           <button
             type="submit"
             id="btn-send"
-            class="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white font-semibold text-sm py-3.5 px-6 rounded-xl transition"
+            class="w-full bg-[#acb832] hover:bg-[#b9c53b] disabled:opacity-60 text-[#181a15] font-semibold text-sm py-3 px-6 transition"
           >
             Enviar para a engenharia
           </button>
@@ -135,44 +135,44 @@
       </section>
 
       <!-- Card de Confirmação / Prévia Gerada -->
-      <section class="bg-[#1a2436] rounded-2xl p-6 shadow-[0_14px_36px_rgba(0,0,0,0.28)] flex flex-col gap-5">
+      <section class="bg-[#292c25] border border-[#3d4137] p-6 shadow-[0_14px_34px_rgba(0,0,0,0.4)] flex flex-col gap-5">
         <div class="flex items-center justify-between gap-3">
           <h2 class="text-base sm:text-lg font-semibold text-white">
             Comprovante técnico enviado
           </h2>
-          <span class="text-xs font-medium bg-[#233046] text-slate-300 px-2.5 py-1 rounded-md">
+          <span class="text-[11px] font-medium bg-[#33362f] border border-[#4a4e43] text-[#c4c7be] px-2.5 py-1">
             Salvo no SQLite
           </span>
         </div>
 
         <div class="flex-1 flex flex-col">
-          <div id="worker-loading" class="hidden flex-1 flex-col items-center justify-center py-12 gap-4 text-center bg-[#111826] rounded-xl px-6">
+          <div id="worker-loading" class="hidden flex-1 flex-col items-center justify-center py-12 gap-4 text-center bg-[#23261f] border border-[#3d4137] px-6">
             <div class="loading-bar-track">
               <div class="loading-bar-fill"></div>
             </div>
-            <p class="text-sm font-medium text-slate-300">
+            <p class="text-sm font-medium text-[#d4d7ce]">
               Padronizando comunicado e registrando na engenharia...
             </p>
           </div>
 
-          <div id="worker-empty" class="flex-1 flex flex-col items-center justify-center py-14 px-6 text-center bg-[#111826] rounded-xl gap-2">
-            <p class="text-sm font-semibold text-slate-300">Pronto para transmitir</p>
-            <p class="text-xs text-slate-400 max-w-xs leading-relaxed">
+          <div id="worker-empty" class="flex-1 flex flex-col items-center justify-center py-14 px-6 text-center bg-[#23261f] border border-[#3d4137] gap-2">
+            <p class="text-sm font-semibold text-[#e2e4dd]">Pronto para transmitir</p>
+            <p class="text-xs text-[#9da196] max-w-xs leading-relaxed">
               Assim que você enviar, o sistema gera o relatório técnico e encaminha direto para o painel da engenharia.
             </p>
           </div>
 
           <div id="worker-result" class="hidden flex-col gap-3.5">
-            <div class="bg-emerald-500/15 text-emerald-300 px-4 py-2.5 rounded-xl text-xs font-medium">
+            <div class="bg-[#acb832]/15 border border-[#acb832]/50 text-[#d4df65] px-4 py-2.5 text-xs font-medium">
               Relatório registrado e enviado para a engenharia.
             </div>
-            <div class="bg-[#111826] p-4 rounded-xl">
-              <span class="text-xs font-medium text-slate-400 block mb-1.5">Sua mensagem original</span>
-              <p id="worker-output-raw" class="text-xs text-slate-300 leading-relaxed"></p>
+            <div class="bg-[#23261f] border border-[#3d4137] p-4">
+              <span class="text-xs font-medium text-[#a3a79c] block mb-1.5">Sua mensagem original</span>
+              <p id="worker-output-raw" class="text-xs text-[#d4d7ce] leading-relaxed"></p>
             </div>
-            <div class="bg-[#111826] p-4 rounded-xl flex flex-col gap-2">
-              <span class="text-xs font-medium text-blue-300 block">Relatório técnico padronizado</span>
-              <div class="text-sm text-slate-100 whitespace-pre-line leading-relaxed" id="worker-output-formal"></div>
+            <div class="bg-[#23261f] border border-[#3d4137] p-4 flex flex-col gap-2">
+              <span class="text-xs font-medium text-[#acb832] block">Relatório técnico padronizado</span>
+              <div class="text-sm text-[#f0f2ec] whitespace-pre-line leading-relaxed" id="worker-output-formal"></div>
             </div>
           </div>
         </div>
@@ -180,7 +180,7 @@
     </div>
 
     <!-- Histórico de Envios do Operário -->
-    <section class="bg-[#1a2436] rounded-2xl p-6 shadow-[0_14px_36px_rgba(0,0,0,0.28)] flex flex-col gap-5">
+    <section class="bg-[#292c25] border border-[#3d4137] p-6 shadow-[0_14px_34px_rgba(0,0,0,0.4)] flex flex-col gap-5">
       <div class="flex items-center justify-between gap-3">
         <h3 class="text-base sm:text-lg font-semibold text-white">
           Meus comunicados recentes
@@ -188,20 +188,20 @@
         <button
           type="button"
           onclick="loadWorkerHistory()"
-          class="text-xs font-medium bg-[#233046] hover:bg-[#2c3b55] text-slate-200 px-3.5 py-2 rounded-lg transition"
+          class="text-xs font-medium bg-[#33362f] hover:bg-[#3e4239] border border-[#4a4e43] text-[#e2e4dd] px-3.5 py-2 transition"
         >
           Atualizar
         </button>
       </div>
       <div id="worker-history-list" class="flex flex-col gap-3">
-        <p class="text-xs text-slate-400">Carregando histórico...</p>
+        <p class="text-xs text-[#a3a79c]">Carregando histórico...</p>
       </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="w-full py-4 text-center text-xs text-slate-500">
+  <footer class="w-full py-4 text-center text-xs text-[#b8bcb2]">
     <p>© OBRA-BOT • Tela do Operário — TCC Informática para Internet (SENAI)</p>
   </footer>
 
@@ -240,8 +240,8 @@
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
       el.className = isError
-        ? 'app-toast bg-red-950 text-red-200'
-        : 'app-toast bg-[#233046] text-slate-100';
+        ? 'app-toast !bg-red-950 !border-red-700 !text-red-200'
+        : 'app-toast';
       el.textContent = message;
       container.innerHTML = '';
       container.appendChild(el);
@@ -328,34 +328,34 @@
         const items = data.relatorios || [];
 
         if (items.length === 0) {
-          container.innerHTML = '<p class="text-xs text-slate-400 text-center py-6 bg-[#111826] rounded-xl">Você ainda não enviou nenhum comunicado.</p>';
+          container.innerHTML = '<p class="text-xs text-[#9da196] text-center py-6 bg-[#23261f] border border-[#3d4137]">Você ainda não enviou nenhum comunicado.</p>';
           return;
         }
 
         container.innerHTML = items.map(item => {
           const badgeClass =
             item.status === 'Resolvido'
-              ? 'bg-emerald-500/15 text-emerald-300'
+              ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
               : item.status === 'Em Análise'
-              ? 'bg-blue-500/15 text-blue-300'
-              : 'bg-amber-500/15 text-amber-300';
+              ? 'bg-[#6b8e4e]/20 border border-[#6b8e4e]/50 text-[#b7d69c]'
+              : 'bg-[#acb832]/15 border border-[#acb832]/50 text-[#d4df65]';
 
           return `
-            <div class="bg-[#111826] rounded-xl p-4 sm:p-5 flex flex-col gap-3">
+            <div class="bg-[#23261f] border border-[#3d4137] p-4 sm:p-5 flex flex-col gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-sm font-semibold text-slate-100">${escapeHtml(item.obra_local)}</span>
+                <span class="text-sm font-semibold text-white">${escapeHtml(item.obra_local)}</span>
                 <div class="flex items-center gap-3">
-                  <span class="text-xs text-slate-400">${escapeHtml(item.criado_em)}</span>
-                  <span class="px-2.5 py-1 rounded-md font-medium text-xs ${badgeClass}">${escapeHtml(item.status)}</span>
+                  <span class="text-xs text-[#a3a79c]">${escapeHtml(item.criado_em)}</span>
+                  <span class="px-2.5 py-0.5 font-medium text-xs ${badgeClass}">${escapeHtml(item.status)}</span>
                 </div>
               </div>
-              <p class="text-xs text-slate-400 leading-relaxed">"${escapeHtml(item.mensagem_bruta)}"</p>
-              <div class="text-xs text-slate-200 bg-[#172030] p-3.5 rounded-lg whitespace-pre-line leading-relaxed">${escapeHtml(item.mensagem_formal)}</div>
+              <p class="text-xs text-[#c4c7be] leading-relaxed">"${escapeHtml(item.mensagem_bruta)}"</p>
+              <div class="text-xs text-[#f0f2ec] bg-[#292c25] border border-[#3d4137] p-3.5 whitespace-pre-line leading-relaxed">${escapeHtml(item.mensagem_formal)}</div>
             </div>
           `;
         }).join('');
       } catch (err) {
-        container.innerHTML = '<p class="text-xs text-red-300 bg-red-500/15 p-3 rounded-xl">Erro ao carregar histórico.</p>';
+        container.innerHTML = '<p class="text-xs text-red-200 bg-red-950/70 border border-red-700/70 p-3">Erro ao carregar histórico.</p>';
       }
     }
 
