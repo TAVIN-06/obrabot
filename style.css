@@ -1,242 +1,134 @@
-/* =========================================================
-   OBRABOT — Design system oficial
-   Baseado no PADRAO.docx | claro/escuro automático pelo sistema
-   ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Merriweather+Sans:wght@400;500;600;700&display=swap');
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
 
-:root {
-  color-scheme: light dark;
-  --palette-cream: #DDE0CF;
-  --palette-sand: #C6BE9A;
-  --palette-olive: #ADB832;
-  --palette-clay: #937460;
-  --palette-plum: #8C5B78;
-  --bg: #F4F4EE;
-  --surface: #FFFFFF;
-  --surface-alt: #E9E9DF;
-  --surface-hover: #E1E2D5;
-  --text: #292B25;
-  --text-soft: #626457;
-  --muted: #77796D;
-  --border: #D3D4C8;
-  --primary: #78821F;
-  --primary-hover: #667018;
-  --primary-contrast: #FFFFFF;
-  --secondary: #937460;
-  --success: #536B3D;
-  --danger: #A44848;
-  --focus: rgba(140, 91, 120, .28);
-  --radius: 0px;
-  --transition: 160ms ease;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #20221D;
-    --surface: #292C25;
-    --surface-alt: #33372D;
-    --surface-hover: #3B4032;
-    --text: #F0F0E8;
-    --text-soft: #C2C4B6;
-    --muted: #A0A292;
-    --border: #4B4F40;
-    --primary: #ADB832;
-    --primary-hover: #C0CB43;
-    --primary-contrast: #20221D;
-    --secondary: #B18D76;
-    --success: #A8C18A;
-    --danger: #E18B83;
-    --focus: rgba(173, 184, 50, .28);
+  body {
+    background-color: #0b111c;
+    color: #f1f5f9;
+    position: relative;
+    overflow-x: hidden;
   }
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { min-height: 100%; background: var(--bg) !important; }
-body {
-  min-height: 100vh;
-  margin: 0;
-  background: var(--bg) !important;
-  color: var(--text) !important;
-  font-family: 'Inter', system-ui, sans-serif !important;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-h1, h2, h3, h4, h5, h6, .font-bold, .font-extrabold {
-  font-family: 'Barlow', 'Inter', sans-serif !important;
-  letter-spacing: -.025em;
-}
-code, pre, .font-mono, #worker-output-raw {
-  font-family: 'Merriweather Sans', 'Inter', sans-serif !important;
-}
-
-/* Neutraliza a antiga identidade azul/escura aplicada pelas classes Tailwind. */
-body[class],
-.bg-\[\#0f1622\] { background: var(--bg) !important; color: var(--text) !important; }
-.bg-\[\#111826\], .bg-\[\#151e2e\], .bg-\[\#1a2436\], .bg-\[\#233046\] {
-  background: var(--surface) !important; color: var(--text) !important;
-}
-[class*="shadow-"] { box-shadow: none !important; }
-.rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md, .rounded-full { border-radius: var(--radius) !important; }
-.text-white, .text-slate-100, .text-slate-200, .text-slate-300 { color: var(--text) !important; }
-.text-slate-400, .text-slate-500 { color: var(--text-soft) !important; }
-.text-slate-950 { color: var(--primary-contrast) !important; }
-.text-amber-300, .text-amber-400 { color: var(--primary) !important; }
-.text-blue-200, .text-blue-300 { color: var(--secondary) !important; }
-.text-emerald-300, .text-emerald-400 { color: var(--success) !important; }
-.bg-amber-500, .bg-blue-600 { background: var(--primary) !important; color: var(--primary-contrast) !important; }
-.bg-amber-500\/15, .bg-blue-500\/10, .bg-blue-600\/25, .bg-emerald-500\/15 { background: var(--surface-alt) !important; color: var(--text) !important; }
-.bg-red-600\/90 { background: var(--danger) !important; color: #fff !important; }
-.hover\:bg-amber-400:hover, .hover\:bg-blue-500:hover, .hover\:bg-\[\#151e2e\]:hover,
-.hover\:bg-\[\#233046\]:hover, .hover\:bg-\[\#2c3b55\]:hover, .hover\:bg-\[\#2d3d58\]:hover,
-.hover\:text-slate-200:hover, .hover\:bg-red-600:hover { filter: brightness(.94); }
-
-/* Superfícies, cartões e áreas de conteúdo */
-main, header, footer, section, article,
-.bg-\[\#111826\], .bg-\[\#151e2e\], .bg-\[\#1a2436\], .bg-\[\#233046\] {
-  border-color: var(--border) !important;
-}
-.border, [class*="border-"] { border-color: var(--border) !important; }
-
-/* Formulários: superfícies coloridas, contorno suave e foco acessível. */
-input, textarea, select {
-  min-height: 44px;
-  width: 100%;
-  color: var(--text) !important;
-  background: var(--surface-alt) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 0 !important;
-  padding: .72rem .85rem;
-  font: inherit;
-  transition: border-color var(--transition), background var(--transition), outline-color var(--transition);
-}
-textarea { min-height: 140px; resize: vertical; }
-input::placeholder, textarea::placeholder { color: var(--muted) !important; opacity: 1; }
-input:focus, textarea:focus, select:focus {
-  outline: 3px solid var(--focus) !important;
-  outline-offset: 1px;
-  border-color: var(--secondary) !important;
-}
-input:disabled, textarea:disabled, select:disabled { opacity: .62; cursor: not-allowed; }
-
-/* Botões sólidos e alvos de toque confortáveis para uso no canteiro. */
-button, [role="button"], .btn {
-  min-height: 44px;
-  border: 1px solid transparent !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  font-family: 'Inter', sans-serif !important;
-  font-weight: 600 !important;
-  cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), filter var(--transition);
-}
-button:hover, [role="button"]:hover, .btn:hover { filter: brightness(.94); transform: translateY(-1px); }
-button:active, [role="button"]:active, .btn:active { transform: translateY(0) scale(.985); }
-button:focus-visible, [role="button"]:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 2px; }
-button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
-.bg-amber-500 button, button.bg-amber-500, button.bg-blue-600,
-#btn-login-submit, #btn-send { background: var(--primary) !important; color: var(--primary-contrast) !important; }
-
-/* Hierarquia e legibilidade */
-small, .text-xs, .text-sm { line-height: 1.55; }
-p { line-height: 1.65; }
-#worker-output-raw, #worker-output-formal { white-space: pre-line; overflow-wrap: anywhere; }
-#worker-output-raw { background: var(--surface-alt) !important; color: var(--text-soft) !important; padding: 1rem; }
-#worker-output-formal { background: var(--surface) !important; color: var(--text) !important; }
-
-/* Spinner circular para o processamento */
-.loading-bar-track {
-  position: relative;
-  width: 36px !important;
-  height: 36px !important;
-  border: 3px solid var(--border);
-  border-top-color: var(--primary);
-  border-radius: 50% !important;
-  background: transparent !important;
-  overflow: visible !important;
-  animation: obrabot-spin .8s linear infinite;
-}
-.loading-bar-fill { display: none !important; }
-@keyframes obrabot-spin { to { transform: rotate(360deg); } }
-
-/* Toast de confirmação */
-#toast-container { position: relative; z-index: 1000; }
-.app-toast {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1000;
-  max-width: min( calc(100vw - 32px), 420px );
-  padding: 14px 18px;
-  border: 1px solid var(--border) !important;
-  border-left: 4px solid var(--success) !important;
-  border-radius: 0 !important;
-  background: var(--surface) !important;
-  color: var(--text) !important;
-  box-shadow: none !important;
-  font-size: .9rem;
-  font-weight: 600;
-  animation: obrabot-toast-in .18s ease-out both;
-}
-.app-toast.bg-red-950 { border-left-color: var(--danger) !important; }
-@keyframes obrabot-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Rolagem discreta */
-* { scrollbar-color: var(--secondary) var(--bg); scrollbar-width: thin; }
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 0; }
-
-/* Layout adaptável e conforto em telas pequenas */
-img, svg { max-width: 100%; }
-@media (max-width: 640px) {
-  body { font-size: 15px; }
-  main { width: 100% !important; }
-  button, [role="button"], .btn { min-height: 46px; }
-  input, textarea, select { font-size: 16px; }
-  .app-toast { left: 12px; right: 12px; bottom: 12px; max-width: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
-}
-
-
-
-
-/* Fundo fotográfico em tela cheia: do cabeçalho ao rodapé */
-html, body { min-height: 100%; }
-body {
-  position: relative;
-  isolation: isolate;
-  background: transparent !important;
-}
-body::before {
-  content: "";
-  position: fixed;
-  inset: -12px;
-  z-index: -2;
-  pointer-events: none;
-  background-image: var(--obrabot-page-background);
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  filter: blur(6px);
-  transform: scale(1.025);
-}
-body::after {
+/* Fundos com imagem desfocada e camada escura de contraste */
+body.page-bg-login::before,
+body.page-bg-operario::before,
+body.page-bg-empresa::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
-  background: rgba(20, 23, 18, .78);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(6px);
+  transform: scale(1.04);
 }
-body.page-bg-login { --obrabot-page-background: url("./assets/hero-inicio.png"); }
-body.page-bg-operario { --obrabot-page-background: url("./assets/hero-operario.png"); }
-body.page-bg-empresa { --obrabot-page-background: url("./assets/hero-empresa.png"); }
-body > header, body > main, body > footer { position: relative; z-index: 0; }
-body > header, body > footer { background: rgba(30, 33, 27, .82) !important; }
-body > main { background: transparent !important; }
-@media (max-width: 640px) {
-  body::before { filter: blur(5px); }
-  body::after { background: rgba(20, 23, 18, .82); }
+
+body.page-bg-login::before {
+  background-image:
+    linear-gradient(180deg, rgba(10, 15, 26, 0.84) 0%, rgba(12, 18, 30, 0.93) 100%),
+    url('./assets/hero-inicio.png');
+}
+
+body.page-bg-operario::before {
+  background-image:
+    linear-gradient(180deg, rgba(10, 15, 26, 0.85) 0%, rgba(12, 18, 30, 0.94) 100%),
+    url('./assets/hero-operario.png');
+}
+
+body.page-bg-empresa::before {
+  background-image:
+    linear-gradient(180deg, rgba(10, 15, 26, 0.85) 0%, rgba(12, 18, 30, 0.94) 100%),
+    url('./assets/hero-empresa.png');
+}
+
+/* Foco visível em campos de formulário no tema escuro */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+}
+
+/* Notificações flutuantes (Toast) */
+#toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.app-toast {
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  animation: toastSlideIn 0.22s ease-out;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Barra de carregamento do envio */
+.loading-bar-track {
+  width: 100%;
+  max-width: 240px;
+  height: 6px;
+  background-color: #1e293b;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.loading-bar-fill {
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #3b82f6);
+  border-radius: 9999px;
+  animation: loadingSweep 1.2s infinite ease-in-out;
+}
+
+@keyframes loadingSweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+/* Barra de rolagem escura */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1622;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3952;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4f70;
 }
